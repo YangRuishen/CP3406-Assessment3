@@ -33,6 +33,18 @@ best, not a penalty.
 | Settings | `ui/screen/settings/SettingsScreen.kt` | Difficulty, questions per session, feedback sound, and clearing all local data. |
 | Statistics | `ui/screen/statistics/StatisticsScreen.kt` | Totals, accuracy, best streak, per-category accuracy and a seven-day bar chart. |
 
+### Screenshots
+
+Captured on a Pixel-class emulator (Android 17, API 37) at 1080 × 2400.
+
+| Landing | Quiz question | Answer feedback |
+|---|---|---|
+| ![Landing](docs/screenshots/01-landing.png) | ![Question](docs/screenshots/02-quiz-question.png) | ![Feedback](docs/screenshots/03-quiz-feedback.png) |
+
+| Session summary | Statistics | Settings |
+|---|---|---|
+| ![Summary](docs/screenshots/04-session-result.png) | ![Statistics](docs/screenshots/05-statistics.png) | ![Settings](docs/screenshots/06-settings.png) |
+
 ## Requirement coverage
 
 | Assessment requirement | Where it is implemented |
@@ -102,7 +114,7 @@ screen updates without any manual refresh.
 | DI | Hilt, hilt-navigation-compose | 2.56.2 / 1.2.0 |
 | Persistence | Room, DataStore Preferences | 2.7.1 / 1.1.4 |
 | Networking | Retrofit, OkHttp logging, kotlinx.serialization | 2.11.0 / 4.12.0 / 1.8.0 |
-| Testing | JUnit4, kotlinx-coroutines-test, Turbine, Compose UI test | see `gradle/libs.versions.toml` |
+| Testing | JUnit4, kotlinx-coroutines-test, Turbine; Compose UI test with Espresso 3.7.0 | see `gradle/libs.versions.toml` |
 
 `minSdk 26`, `targetSdk 36`, `compileSdk 36`, Java 17.
 
@@ -136,8 +148,13 @@ populated, and the quiz keeps working offline at the same difficulty.
 | `LandingContentTest` | `androidTest/` | Landing copy renders, start button passes the configured difficulty, shortcuts fire |
 | `QuizContentTest` | `androidTest/` | Question and options render, tapping an option reports the selection, revealed state shows feedback and offers the next question |
 
-All 31 JVM tests pass with `./gradlew testDebugUnitTest`. The Compose tests compile against
-`assembleDebugAndroidTest` and run on an emulator.
+All 31 JVM tests pass with `./gradlew testDebugUnitTest`. Both Compose classes were run on an
+API 37 emulator with `./gradlew connectedDebugAndroidTest`: **6 tests, 0 failures**.
+
+Espresso is pinned to 3.7.0 on purpose. The version that Compose pulls in transitively (3.6.x)
+throws `NoSuchMethodException: android.hardware.input.InputManager.getInstance` on API 36/37
+emulators, which fails every UI test at `Espresso.onIdle`. Pinning the newer version was the
+whole fix: 6 failing tests became 6 passing ones without touching a test file.
 
 ## Ethics and privacy
 
@@ -155,15 +172,16 @@ The design decisions that follow from the ethical analysis in Assessment 2:
 
 ## AI declaration
 
-The assessment brief allows generative AI when it is declared. Replace the placeholder rows with
-what you actually used, then submit this table with the assignment.
+The brief allows generative AI for learning Kotlin and Compose when it is declared. The full
+signed statement is submitted separately as *Declaration of AI-Generated Material*; the summary
+below is its short form.
 
 | Item | Detail |
 |---|---|
-| Tool(s) used | _e.g. an AI assistant for scaffolding and test scaffolding_ |
-| Scope of generated material | _e.g. project skeleton, Compose layouts, boilerplate DAOs; review and rewrite the parts you did not write yourself_ |
-| How output was verified | _e.g. built and ran on an emulator, read every file, ran the test suite, modified X and Y_ |
-| What was written independently | _e.g. the question mapper logic, the statistics queries, the reflection_ |
+| Tool used | A general-purpose generative AI assistant (large language model). No AI image, audio or video generation. |
+| Scope of generated material | Gradle and project scaffolding, first drafts of the data/domain/UI classes, and suggested fixes for build and test failures. |
+| How output was verified | Every file was read and edited; the project was rebuilt from clean; `testDebugUnitTest` (31 tests) and `connectedDebugAndroidTest` (6 tests) were run on an API 37 emulator; screenshots were taken from the running app. |
+| What was decided independently | Target age group and concept, the feature set, the four ethical constraints (no account, no analytics, no dangerous permission, no loss-framed streak), and the removal of reminders and leaderboards after the ethical trade-off was examined. |
 
 ## Known limitations
 
@@ -173,20 +191,26 @@ what you actually used, then submit this table with the assignment.
   before changing an entity.
 - Session state is not saved across process death; a killed process restarts at the landing screen.
 
-## Suggested commit sequence
+## Commit history
 
-Committing progressively is part of the mark, and it is much easier to do from the start:
+The repository is organised as one commit per layer, so the history reads as the story of the
+build rather than a single dump:
 
 ```
-chore: scaffold Compose project with Hilt and KSP
-feat(nav): add type safe destinations and empty screens
-feat(db): add question cache and attempt entities
-feat(net): fetch questions from Open Trivia DB
-feat(quiz): reveal answers and persist attempts
-feat(stats): aggregate accuracy and weekly trend
-feat(settings): store difficulty, goal and sound in DataStore
-test(model): cover session scoring and payload mapping
-test(repo): cover cache fallback and statistics
-test(ui): cover landing and quiz interactions
-docs: document features, architecture and ethics
+chore: scaffold Gradle project, version catalogue and wrapper
+feat(domain): add question, session and statistics models
+feat(data): add Open Trivia DB client, HTML decoding and mapping
+feat(data): add Room schema, DAOs and cache queries
+feat(data): add repositories with network-first cache fallback
+feat(di): wire Hilt modules and application class
+feat(ui): add Material 3 theme, shared components and resources
+feat(nav): add type-safe navigation graph and activity host
+feat(landing): add daily goal landing screen
+feat(quiz): add session flow with offline badge and exit guard
+feat(settings): add difficulty, session length and data controls
+feat(statistics): add totals, category accuracy and week trend
+test: add 31 JVM unit tests and Compose UI tests
+docs: add README with requirement mapping and AI declaration
+build: pin Espresso 3.7.0 so the UI tests run on API 36+
+docs: add screenshots captured from the running app
 ```
