@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">QuickQuiz</string>
+
+    <!-- Landing -->
+    <string name="landing_tagline">Five questions a day. Small steps, lasting recall.</string>
+    <string name="landing_goal_title">Today\'s goal</string>
+    <string name="landing_goal_progress">%1$d of %2$d answered</string>
+    <string name="landing_goal_done">Goal reached. Come back tomorrow for a fresh set.</string>
+    <string name="landing_goal_remaining">%1$d more to reach today\'s goal</string>
+    <string name="landing_start">Start quiz</string>
+    <string name="landing_statistics">My statistics</string>
+    <string name="landing_settings">Settings</string>
+    <string name="landing_privacy_note">Your answers are stored on this device only.</string>
+
+    <!-- Quiz -->
+    <string name="quiz_question_counter">Question %1$d of %2$d</string>
+    <string name="quiz_next">Next question</string>
+    <string name="quiz_correct">Correct</string>
+    <string name="quiz_incorrect">Not quite. Answer: %1$s</string>
+    <string name="quiz_offline">Offline questions</string>
+    <string name="quiz_result_title">Session complete</string>
+    <string name="quiz_result_score">%1$d of %2$d correct</string>
+    <string name="quiz_result_streak">Best streak this session: %1$d</string>
+    <string name="quiz_play_again">Play again</string>
+    <string name="quiz_back_home">Back to home</string>
+    <string name="quiz_error_title">Questions unavailable</string>
+    <string name="quiz_error_body">Check your connection and try again.</string>
+    <string name="quiz_retry">Try again</string>
+    <string name="quiz_exit_title">Leave the quiz?</string>
+    <string name="quiz_exit_body">Answers you already submitted are saved.</string>
+    <string name="quiz_exit_confirm">Leave</string>
+    <string name="quiz_exit_cancel">Stay</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_difficulty">Difficulty</string>
+    <string name="settings_difficulty_easy">Easy</string>
+    <string name="settings_difficulty_medium">Medium</string>
+    <string name="settings_difficulty_hard">Hard</string>
+    <string name="settings_daily_goal">Questions per session</string>
+    <string name="settings_goal_option">%1$d questions</string>
+    <string name="settings_sound">Feedback sound</string>
+    <string name="settings_sound_desc">Play a short tone when you answer.</string>
+    <string name="settings_data">Your data</string>
+    <string name="settings_clear">Clear all answers</string>
+    <string name="settings_clear_desc">Deletes every recorded answer on this device.</string>
+    <string name="settings_clear_title">Clear all answers?</string>
+    <string name="settings_clear_body">Statistics and best streak will be reset. This cannot be undone.</string>
+    <string name="settings_clear_action">Clear</string>
+    <string name="settings_cancel">Cancel</string>
+    <string name="settings_about_title">About this app</string>
+    <string name="settings_about_body">Questions come from Open Trivia DB. Everything you answer stays on this device: no account, no tracking, no advertising.</string>
+
+    <!-- Statistics -->
+    <string name="statistics_title">Statistics</string>
+    <string name="statistics_total">Answers</string>
+    <string name="statistics_accuracy">Accuracy</string>
+    <string name="statistics_streak">Best streak</string>
+    <string name="statistics_categories">Accuracy by category</string>
+    <string name="statistics_week">Last 7 days</string>
+    <string name="statistics_empty_title">No answers yet</string>
+    <string name="statistics_empty_body">Finish one session and your progress appears here.</string>
+    <string name="statistics_percent">%1$d%%</string>
+    <string name="statistics_category_row">%1$d of %2$d correct</string>
+
+    <!-- Shared -->
+    <string name="common_back">Back</string>
+</resources>
